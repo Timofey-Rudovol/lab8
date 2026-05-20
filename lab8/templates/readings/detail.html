@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Показание №{{ reading.reading_number }}{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1 class="h4">Показание №{{ reading.reading_number }}</h1>
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Станок</dt><dd class="col-sm-9">{{ reading.machine.inventory_number }} — {{ reading.machine.name }}</dd>
+            <dt class="col-sm-3">Дата и время</dt><dd class="col-sm-9">{{ reading.captured_at }}</dd>
+            <dt class="col-sm-3">Вибрация, Гц</dt><dd class="col-sm-9">{{ reading.vibration_frequency_hz }}</dd>
+            <dt class="col-sm-3">Потребляемая мощность, кВт</dt><dd class="col-sm-9">{{ reading.power_consumption_kw }}</dd>
+            <dt class="col-sm-3">Температура 1, °C</dt><dd class="col-sm-9">{{ reading.temperature_main_c }}</dd>
+            <dt class="col-sm-3">Температура 2, °C</dt><dd class="col-sm-9">{{ reading.temperature_aux_c }}</dd>
+            <dt class="col-sm-3">Комментарий</dt><dd class="col-sm-9">{{ reading.comment|default:'—' }}</dd>
+        </dl>
+        <div class="mt-3">
+            <a class="btn btn-outline-secondary" href="{% url 'reading_list' %}">Назад</a>
+            <a class="btn btn-primary" href="{% url 'reading_update' reading.pk %}">Редактировать</a>
+            <a class="btn btn-danger" href="{% url 'reading_delete' reading.pk %}">Удалить</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

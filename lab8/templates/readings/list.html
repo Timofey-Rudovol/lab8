@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Показания{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-0">Показания</h1>
+        <small class="text-muted">CRUD-страница для сущности SensorReading</small>
+    </div>
+    <a class="btn btn-primary" href="{% url 'reading_create' %}">Добавить показание</a>
+</div>
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="q" value="{{ request.GET.q }}" class="form-control" placeholder="Поиск по номеру, станку или названию">
+        <button class="btn btn-outline-secondary">Найти</button>
+    </div>
+</form>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-striped mb-0 align-middle">
+            <thead>
+            <tr>
+                <th>№</th>
+                <th>Станок</th>
+                <th>Дата и время</th>
+                <th>Вибрация</th>
+                <th>Мощность</th>
+                <th>Темп. 1</th>
+                <th>Темп. 2</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for reading in readings %}
+                <tr>
+                    <td>{{ reading.reading_number }}</td>
+                    <td>{{ reading.machine.inventory_number }}</td>
+                    <td>{{ reading.captured_at }}</td>
+                    <td>{{ reading.vibration_frequency_hz }}</td>
+                    <td>{{ reading.power_consumption_kw }}</td>
+                    <td>{{ reading.temperature_main_c }}</td>
+                    <td>{{ reading.temperature_aux_c }}</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" href="{% url 'reading_detail' reading.pk %}">Открыть</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="8" class="text-center py-4">Записей пока нет.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% if is_paginated %}
+    <div class="mt-3">{% include 'readings/pagination.html' %}</div>
+{% endif %}
+{% endblock %}

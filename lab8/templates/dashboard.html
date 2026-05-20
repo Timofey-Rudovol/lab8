@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<div class="p-4 mb-4 bg-white rounded-3 shadow-sm">
+    <h1 class="h3 mb-3">Система учёта истории работы станков</h1>
+    <p class="mb-1">Зарегистрированных станков: <strong>{{ machines_count }}</strong></p>
+    <p class="mb-0">Показаний в базе: <strong>{{ readings_count }}</strong></p>
+</div>
+
+{% endblock %}

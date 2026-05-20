@@ -1,0 +1,3 @@
+суперпользователь: admin Admin12345
+оператор: operator_demo / Operator123!
+инженер: engineer_demo / Engineer123!
